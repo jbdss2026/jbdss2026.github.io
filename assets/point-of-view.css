@@ -1,0 +1,138 @@
+/* Two roles, one cut */
+.roleLine,.roleLine>div,.roleLine a,.roleLine button,.introLinks,.introLinks a,.decisionCopy a,.decisionCopy button,.watchBoth,.timingKeys,.timingKeys button,.interviewArt button{display:flex;align-items:center}
+.roleLine{justify-content:space-between;gap:20px}
+.roleLine strong{font-weight:550;letter-spacing:.015em;line-height:1.48;text-wrap:pretty;font-size:clamp(20px,1.85vw,37px)}
+.roleLine>div{flex:none;gap:26px}
+.roleLine a,.roleLine button{min-height:40px;gap:7px;font-size:14px}
+.roleLine a,.roleLine button:hover,.roleLine a:hover svg,.decisionCopy a,.decisionCopy button{color:var(--ember)}
+.roleLine button svg,.roleLine a svg{transition:transform .35s var(--ease)}
+.roleLine button:hover svg{transform:rotate(90deg)}
+.roleLine a:hover svg{transform:translateY(4px)}
+.ysHome .roleLine{border-bottom:1px solid var(--line);padding-bottom:clamp(15px,2.1vh,32px);margin-bottom:clamp(18px,2.6vh,38px)}
+.ysHome .opening{padding-top:clamp(22px,3.15svh,48px);padding-bottom:20px}
+.ysHome .tg{padding-bottom:clamp(19px,2svh,36px)}
+#introCard{width:min(620px,92vw);height:fit-content;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:0;backdrop-filter:none;scrollbar-width:thin}
+#introCard[open]{display:block}
+#introCard::backdrop{background:#03070ad6;backdrop-filter:blur(10px)}
+
+.interviewArt{position:relative}
+.interviewArt img,.interviewArt video{width:100%}
+.interviewArt img{filter:grayscale(100%);max-height:27dvh;aspect-ratio:2.48;object-fit:cover;object-position:50% 40%}
+.interviewArt button{position:absolute;right:15px;top:15px;background:#141415af;border:1px solid #eee8;color:white;justify-content:center;border-radius:50%;width:39px;height:39px}
+.interviewCopy{padding:clamp(24px,2.4vw,42px)}
+.interviewCopy .label,.choiceHead .label{color:var(--ember);letter-spacing:.11em}
+.interviewCopy h2{margin:14px 0 16px;font-size:clamp(22px,1.85vw,32px);line-height:1.4;letter-spacing:.01em;text-wrap:balance}
+.interviewCopy p{font-size:15px;line-height:1.83}
+.interviewCopy p+p{margin-top:10px}
+.introLinks{border-top:1px solid var(--line);gap:14px 24px;flex-wrap:wrap;padding-top:17px;margin-top:21px;font-size:14px}
+.introLinks a{gap:6px}
+.introLinks a:first-child,.introLinks a:hover{color:var(--ember)}
+.introLinks .quickPdf{margin-left:auto}
+.choiceStudy{padding:clamp(48px,5.1vw,94px) var(--pad);border-top:1px solid var(--line)}
+.choiceHead h2{font-size:clamp(28px,2.8vw,54px);line-height:1.4;margin:14px 0 clamp(26px,2.7vw,48px);text-wrap:pretty}
+.choiceLayout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:start;gap:5%}
+.timingPicture{position:relative;isolation:isolate;overflow:hidden;background:#0c1719}
+#timingPlayer{width:100%;aspect-ratio:1378/600;display:block;object-fit:cover}
+.watchBoth[hidden],#cutLabel[hidden]{display:none}
+.watchBoth{position:absolute;inset:0;width:100%;color:white;align-items:end;padding:4.3%;gap:12px;background:linear-gradient(0deg,#031419c9,transparent 55%);font-size:clamp(17px,1.44vw,27px);font-weight:bold;line-height:46px}
+.watchBoth svg{width:46px;height:46px;padding:12px;background:#fff;color:#101818;border-radius:50%;transition:transform .3s var(--ease)}
+.watchBoth:hover svg{transform:scale(1.07)}
+.watchBoth time{margin-left:auto;font:15px/46px var(--mono)}
+#cutLabel{position:absolute;top:5%;left:3%;color:white;font:14px/1.45 var(--mono);background:#081217cd;padding:6px 12px;pointer-events:none}
+#cutLabel a{pointer-events:auto}
+.timingKeys{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.timingKeys button{gap:8px;padding-block:15px;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px}
+.timingKeys b{font:16px var(--mono);margin-right:6px;color:var(--ember)}
+.timingKeys button[aria-pressed=true],.timingKeys button:hover{color:var(--ember);border-color:var(--ember)}
+.timingCaption{font-size:13px;margin-top:14px;line-height:1.7}
+.decisionCopy h3{font-size:clamp(19px,1.46vw,30px);margin:0 0 9px;line-height:1.5;text-wrap:pretty}
+.decisionCopy p{font-size:clamp(15px,1.06vw,20px);line-height:1.87}
+.decisionCopy p+p{margin-top:12px}
+.decisionCopy p+h3{margin-top:1.2em}
+.decisionCopy a,.decisionCopy button{gap:8px;font-size:14px;margin-top:19px;width:fit-content;border-bottom:1px solid transparent}
+.decisionCopy a:hover,.decisionCopy button:hover{border-color:currentColor}
+@media(min-width:921px) and (max-height:815px){
+ .ysHome .opening{padding-top:12px}
+ .ysHome .roleLine{padding-bottom:11px;margin-bottom:15px}
+ .ysHome .roleLine strong{font-size:clamp(20px,1.7vw,30px)}
+ .ysHome .billTop h1,.ysHome .billTop h2{font-size:clamp(32px,3vw,48px);margin:10px 0 17px}
+ .ysHome .doubleBill{row-gap:15px}
+ .ysHome .filmNotes p{margin:7px 0 12px}
+}
+@media (max-width:1060px){
+ .roleLine strong{font-size:19px}
+ .roleLine>div{gap:17px}
+ .choiceLayout{gap:4%}
+}
+@media(max-width:920px){
+ .choiceLayout{grid-template-columns:100%;gap:30px}
+ .choiceHead h2{font-size:27px}
+ .roleLine{align-items:start;flex-direction:column;gap:6px}
+ .roleLine>div{gap:22px}
+ .roleLine button,.roleLine a{font-size:13px;min-height:34px}
+}
+@media(max-width:720px){
+ .ysHome .opening{padding-top:17px}
+ .ysHome .roleLine{margin-bottom:17px;padding-bottom:8px}
+ .ysHome .roleLine strong{font-size:clamp(18px,4.9vw,24px);text-wrap:balance}
+ .roleLine{gap:3px}
+ .roleLine button,.roleLine a{min-height:37px}
+ .interviewCopy{padding:22px}
+ .interviewCopy p{font-size:14px}
+ .introLinks{font-size:13px;gap:10px 16px}
+ .choiceHead h2{font-size:24px;text-wrap:balance}
+ .timingKeys{gap:12px}
+ .timingKeys button{font-size:13px;gap:5px;min-height:48px;padding:10px 0}
+ .timingKeys b{font-size:13px}
+ .watchBoth{line-height:34px;font-size:15px}
+ .watchBoth time{font-size:12px;line-height:34px}
+ .watchBoth svg{width:34px;height:34px;padding:9px}
+ #cutLabel{font-size:11px;padding:4px 9px}
+ .timingCaption{font-size:12px}
+}
+
+@media(max-width:760px){
+ .ysHome .billTop .playScene{aspect-ratio:2.34}
+ .ysHome .doubleBill{row-gap:19px}
+}
+@media(min-width:660px) and (max-width:920px){
+ .roleLine{flex-direction:row;align-items:center;gap:14px}
+ .roleLine strong{font-size:17px}
+ .roleLine>div{gap:12px}
+}
+@media(max-width:360px){
+ .ysHome .roleLine strong{font-size:16.5px}
+ .ysHome .roleLine{padding-bottom:5px;margin-bottom:12px}
+ .ysHome .opening{padding-top:11px}
+ .introLinks .quickPdf{margin-left:0}
+}
+
+.roleBreak{display:none}
+@media(max-width:600px){
+ .roleBreak{display:block}
+ .roleLine strong{letter-spacing:.02em}
+ .choiceHead h2{font-size:clamp(21px,5.7vw,26px);text-wrap:pretty}
+}
+/* Keep the introduction and case links together on short screens. */
+@media(max-width:720px) and (max-height:760px){
+  #introCard{width:94vw;max-height:96dvh}
+  .interviewArt img{max-height:19dvh}
+  .interviewCopy{padding:15px 17px}
+  .interviewCopy h2{font-size:20px;line-height:1.35;margin:9px 0 11px}
+  .interviewCopy p{font-size:14px;line-height:1.65}
+  .interviewCopy p+p{margin-top:8px}
+  .introLinks{margin-top:13px;padding-top:9px;gap:6px 12px}
+  .introLinks a{min-height:32px;gap:3px}
+}
+@media(max-width:355px){
+  .introLinks{font-size:12px;gap:5px 10px}
+  .introLinks a{gap:2px}
+}
+@media(max-width:355px) and (max-height:620px){
+  .interviewArt img{max-height:16dvh}
+  .interviewCopy{padding:13px 14px}
+  .interviewCopy h2{margin:7px 0}
+  .interviewCopy p{line-height:1.55}
+  .introLinks{margin-top:10px;padding-top:6px}
+}
+

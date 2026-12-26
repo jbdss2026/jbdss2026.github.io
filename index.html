@@ -1,17 +1,47 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="郑尚若 - 视觉设计师、AI设计师、品牌设计师个人作品集。"
-    />
-    <title>郑尚若 | AI Visual Portfolio</title>
-    <script type="module" crossorigin src="./assets/index-7W22gd-m.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-QAcF9fn8.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="zh-CN" data-role="director" data-home>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="郑尚若 · AI 影视导演。从手绘分镜到 AI 影像，拍人物没说出口的心事。原创科幻、喜剧、双人戏与游戏 CG，附导演手记和两种剪法。">
+  <title>郑尚若 · AI 影视导演 | ZSR</title>
+  <script>
+    // Serve both editions at the original Pages URL, including links shared from the first site.
+    (() => {
+      const url = new URL(location.href);
+      const fragment = url.hash.slice(1);
+      const legacy = new Map([
+        ['top','screen'], ['profile','about'], ['strength','about'],
+        ['projects','works'], ['films','works'], ['ip','works'],
+        ['ip-youjie-series','works'], ['ip-youjie','works'], ['ip-youjie-gate','works'],
+        ['ip-yiyu','works'], ['ip-huanmeng','works'], ['nalita','livex'], ['ip-nalita','livex']
+      ]);
+      if (legacy.has(fragment)) url.hash = legacy.get(fragment);
+      const technical = url.searchParams.get('view') === 'technical' ||
+        ['#livex','#tools','#butler','#hermes','#layout','#scenes','#battle','#bridge','#render','#wide'].includes(url.hash);
+      if (technical) {
+        document.documentElement.dataset.role = 'technical';
+        document.title = '郑尚若 · AI 影视技术导演 | ZSR';
+        document.querySelector('meta[name="theme-color"]').content = '#05070d';
+        document.querySelector('meta[name="description"]').content = '郑尚若 · AI 影视技术导演。用 AI 试拍和三维预演帮助团队选择拍法、安排镜头与返修。含主桥十镜、汤姆饭店剪辑对照、制作工具和剧集带组经历。';
+        if (location.protocol !== 'file:') url.searchParams.set('view','technical');
+      }
+      if (url.href !== location.href) history.replaceState(null,'',url.href);
+    })();
+  </script>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./media/soul.jpg" as="image">
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/design.css">
+  <link rel="stylesheet" href="./assets/edition.css">
+  <link rel="stylesheet" href="./assets/point-of-view.css">
+  <link rel="stylesheet" href="./assets/cinema.css">
+  <script defer src="./assets/stories.js"></script>
+  <script defer src="./assets/site.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>请启用 JavaScript 观看作品，或查看郑尚若的<a href="./director/zheng-shangruo.pdf">影视导演简历</a>和<a href="./technical/zheng-shangruo.pdf">技术导演简历</a>。</noscript>
+</body>
 </html>
