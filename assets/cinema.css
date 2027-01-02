@@ -242,3 +242,20 @@
 }
 @media(prefers-reduced-motion:reduce){.cinereel *,.cinereel *:after,.ysHome *,.ysHome *:before,.headPortrait img{animation:none;transition:none}}
 
+
+/* Keep both story passages and the making-of comparison within reach on phones. */
+[data-feature=soul] .watchRow>*{white-space:nowrap}
+@media(max-width:720px){
+  [data-feature=soul] .watchRow{gap:6px;margin-right:43px}
+  [data-feature=soul] .watchRow>*{gap:4px;padding:0 9px;font-size:13px}
+  [data-feature=soul] .watchNext svg{display:none}
+}
+@media(max-width:469px){
+  [data-feature=soul] .watchRow button:not(.compareSoul) time{display:none}
+  [data-feature=soul] .watchRow .compareSoul time{display:inline}
+}
+@media(max-width:371px){
+  [data-feature=soul] .watchRow{gap:4px}
+  [data-feature=soul] .watchRow>*{padding:0 6px;gap:3px}
+  [data-feature=soul] .watchRow .compareSoul time{display:none}
+}

@@ -12,7 +12,7 @@ const role = tech?'AI 影视技术导演':'AI 影视导演';
 const other = tech?'导演作品版':'技术导演版';
 const home = siteBase+(location.protocol==='file:'?'index.html':'');
 const sibling = home+(tech?'':'?view=technical');
-const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=270102d');
+const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=270102e');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const vectors = {
   pause:'<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke-width="1"/>',
@@ -40,7 +40,7 @@ const localPDF=location.protocol==='file:';
 const pdf=`<a class="solid" href="${resume}" ${localPDF?'':'download="郑尚若_'+role+'_简历.pdf"'}>${icon(localPDF?'arrow':'save',18)}${localPDF?'查看':'下载'}简历 <small>PDF</small></a>`;
 const quickPdf=`<a class="quickPdf" href="${resume}" ${localPDF?'':'download="郑尚若_'+role+'_简历.pdf"'}>${icon(localPDF?'arrow':'save',15)}简历</a>`;
 const sectionLinks = tech ? [['screen','放映'],['layout','文戏'],['battle','动作'],['scenes','场景'],['jianke','带组'],['tools','工具'],['works','选映'],['tiangong','剧集'],['about','履历']] :
-  [['screen','首页'],['process','导演手记'],['works','更多作品'],['jianke','制作现场'],['about','关于我']];
+  [['screen','首页'],['process','导演手记'],['works','更多作品'],['jianke','制作现场'],['about','履历']];
 const header=`<header id="topbar">
   <a class="brand" href="#screen" aria-label="郑尚若 · ${role}，回到首页">${logo}<span class="author">郑尚若<small>${role}</small></span></a>
   <nav id="nav">${sectionLinks.map(([id,l])=>`<a href="#${id}">${l}</a>`).join('')}${quickPdf}<a class="mobileContact" href="#contact">联系我</a></nav>
@@ -85,7 +85,7 @@ function introDialog(){
       <p>${a.intro}</p><p>${a.example}</p><p>${a.next}</p>
       <div class="introLinks"><a href="#decision">${a.action} ${icon('down',16)}</a>
       <a href="${a.extra[0]}">${a.extra[1]} ${icon('down',16)}</a>
-      <a href="#about">职业选择 ${icon('down',16)}</a>${quickPdf}</div>
+      <a href="#about">工作履历 ${icon('down',16)}</a>${quickPdf}</div>
     </div>
   </dialog>`;
 }
@@ -628,11 +628,11 @@ function labTools(){
 }
 
 const career = tech ? [
-  '从异类光彩的视觉设计转到天工艺彩做剧集，是因为我想跟着团队把一场戏从分镜做到交片。带组审片时，我会把前后几镜连着看。两个近景单看都成立，剪到一起，人物却可能没在看对方。',
-  '我选择参与联瑞的电影预演，是想让团队在分镜阶段就能发现这些问题。比如两个人在对话中换位，我会先用白模试走一遍，再把转身的时机和视线的落点记进镜头表。换一个人接手，也知道哪一拍要保住。'
+  '在天工艺彩做《间客》时，我按场次拆镜，带组连放前后三镜。两个近景单看都成立，剪到一起，人物却可能没在看对方。到了灌木互娱，我用动线图和白模把多人场面的站位、朝向与遮挡先排清楚。',
+  '在联瑞的电影项目里，我把试拍拆成表演节拍，用三维预演核对转身、停顿和视线。交给下一位同事时，我会在镜头表上写清哪一拍必须保留、哪一处还可以换个拍法。'
 ] : [
-  '在异类光彩做视觉设计时，我想知道一张概念图怎样变成一场戏。带着这个问题，我到天工艺彩参与剧集制作，带组拆镜、审片。',
-  '后来我越来越关心人物的反应。在《东北星战》的个人提案版里，我让夯蛋先笑，搭档晚一点才跟着笑，想让观众看见她慢慢放下心来。选择参与联瑞的电影预演，也是为了和团队一起把这样的表演细节从分镜留到成片。'
+  '在天工艺彩做剧集时，我带组拆镜、审片，常把相邻三镜放在一起看。到了灌木互娱，做一场多人对话的分镜，导演让我把说话的人留在画外。镜头停在听的人脸上，观众才看见那句话的分量。',
+  '在联瑞参与电影预演，我把转身、停顿和换位拆开排，找出应该切到对方反应的那一拍。在《东北星战》个人提案版里，我让夯蛋先笑，搭档晚一点才跟着笑。那点时间，留给她慢慢放下心来。'
 ];
 const about=`<section class="section about" id="about">
    <div class="bio">
@@ -706,7 +706,8 @@ function changeFilm(n){
       <p class="pitch">${f.synopsis}</p>
       <div class="watchRow">
         <button class="mainWatch" ${start}>${icon('play',23)} ${f.action}<time>${f.time}</time></button>
-        ${first?`<button class="watchNext" ${kids}>${icon('play',17)} 第二段 <time>00:38</time></button>`:`<a class="watchNext" href="#process">导演手记 ${icon('down',17)}</a>`}
+        ${first?`<button class="watchNext" ${kids}>${icon('play',17)} 第二段 <time>00:38</time></button>
+        <button class="watchNext compareSoul" data-dual="soul" data-caption="肉与灵 · 主桥至落潮广场 · 十镜对照" aria-label="同步看白模和成片，43 秒">${icon('swap',18)} 白模对照 <time>00:43</time></button>`:`<a class="watchNext" href="#process">导演手记 ${icon('down',17)}</a>`}
       </div>
     </div>`;
   $('#reelCount').innerHTML=`<b>${num(filmIndex+1)}</b><em>/</em>${num(films.length)}`;
