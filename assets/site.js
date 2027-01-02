@@ -12,7 +12,7 @@ const role = tech?'AI 影视技术导演':'AI 影视导演';
 const other = tech?'导演作品版':'技术导演版';
 const home = siteBase+(location.protocol==='file:'?'index.html':'');
 const sibling = home+(tech?'':'?view=technical');
-const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=261228');
+const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=270102b');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const vectors = {
   pause:'<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke-width="1"/>',
