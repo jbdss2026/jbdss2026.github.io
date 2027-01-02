@@ -552,5 +552,10 @@ h2{font-weight:550;letter-spacing:.045em}
 [data-role=technical] #nav{column-gap:clamp(12px,1.56vw,32px)}
 #about .timeline>div{padding:16px 0}
 @media(min-width:1021px) and (max-width:1220px){[data-role=technical] #nav{column-gap:12px}}
-@media(max-width:760px){#about .timeline>div{padding:12px 0}}
+#about .bio p:has(+p){margin-bottom:12px}
+#about .bio p+p{margin-top:12px}
+@media(max-width:760px){
+  #about .timeline>div{padding:12px 0;grid-template-columns:max(98px,30%) minmax(0,1fr)}
+  #about .timeline span,#about .scope span{text-wrap:balance}
+}
 

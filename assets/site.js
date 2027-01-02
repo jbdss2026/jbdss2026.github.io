@@ -12,7 +12,7 @@ const role = tech?'AI 影视技术导演':'AI 影视导演';
 const other = tech?'导演作品版':'技术导演版';
 const home = siteBase+(location.protocol==='file:'?'index.html':'');
 const sibling = home+(tech?'':'?view=technical');
-const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=270102b');
+const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=270102c');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const vectors = {
   pause:'<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke-width="1"/>',
@@ -84,7 +84,8 @@ function introDialog(){
       <h2 id="introHeading">${a.heading}</h2>
       <p>${a.intro}</p><p>${a.example}</p><p>${a.next}</p>
       <div class="introLinks"><a href="#decision">${a.action} ${icon('down',16)}</a>
-      <a href="${a.extra[0]}">${a.extra[1]} ${icon('down',16)}</a>${quickPdf}</div>
+      <a href="${a.extra[0]}">${a.extra[1]} ${icon('down',16)}</a>
+      <a href="#about">职业选择 ${icon('down',16)}</a>${quickPdf}</div>
     </div>
   </dialog>`;
 }
@@ -626,12 +627,19 @@ function labTools(){
   </section>`
 }
 
+const career = tech ? [
+  '从异类光彩的视觉设计转到天工艺彩做剧集，是因为我想跟着团队把一场戏从分镜做到交片。带组审片时，我会把前后几镜连着看。两个近景单看都成立，剪到一起，人物却可能没在看对方。',
+  '我选择参与联瑞的电影预演，是想让团队在分镜阶段就能发现这些问题。比如两个人在对话中换位，我会先用白模试走一遍，再把转身的时机和视线的落点记进镜头表。换一个人接手，也知道哪一拍要保住。'
+] : [
+  '在异类光彩做视觉设计时，我想知道一张概念图怎样变成一场戏。带着这个问题，我到天工艺彩参与剧集制作，带组拆镜、审片。做原创动画时，我有机会从读剧本开始，就和团队一起决定观众跟着谁看这场戏。',
+  '选择参与联瑞的电影预演，是因为我想把人物的反应拍得更细。一个人听完一句话，是先避开对方的目光再起身，还是站起来才躲开？我想和团队从分镜做到剪辑，把这个差别拍出来。'
+];
 const about=`<section class="section about" id="about">
    <div class="bio">
      <div class="identity"><img src="${src('portrait-mono.webp')}" alt="郑尚若" loading="lazy" width="900" height="400">
        <div><div class="label"><i></i>BEIJING &nbsp; / &nbsp; 郑尚若</div><h2>${role}</h2></div>
      </div>
-     <p>${tech?'做技术导演，我既要能亲手解决难拍的镜头，也要让同事接得住、改得动。我会拿组里真要改的镜头试新模型，和同事一起看表演能不能保住、返修要花多久。我开发极艺管家，也想让接手的人能查到前一版为什么这样拍。':'我想把《肉与灵》里的人物关系拍得更深。做导演，我要把自己对人物的理解讲给团队听，让它落到演员的一个眼神、摄影机的位置和剪辑的节奏里。我能带组从分镜做到剪辑，也能在其他导演的组里负责预演和技术制作。'}</p>
+     ${career.map(paragraph=>`<p>${paragraph}</p>`).join('')}
      ${pdf}
    </div>
    <div class="timeline">${historyRows.map(([date,name,job])=>`<div><time>${date}</time><span>${name}<small>${job}</small></span></div>`).join('')}</div>
