@@ -60,7 +60,7 @@ const films = [
 
 const mv = {
   name:'莫维蒂《永不消逝的爱》', series:'央视 · 第二届“丝路之星”国际音乐大赛',
-  role:'开场 MV · AI 动画制作',
+  role:'项目合作 · 莫维蒂开场 MV · AI 动画制作',
   replay:'https://m.yangshipin.cn/video?type=0&vid=x00003501b0&cid=knr6mz7rv0kxmjm',
   url:'https://tv.cctv.com/2026/09/13/VIDEndHujYkiAWOB6mu4ktik260913.shtml',
   performance:'https://tv.cctv.com/2026/09/13/VIDEIEJUlD4SBfExyqjGGzvB260913.shtml',
@@ -150,7 +150,7 @@ const workshops = [
 
 const historyRows = [
   ['2026.11 — 12','联瑞影业','电影项目 · 分镜与三维预演'],
-  ['2026.01 — 11','天工艺彩及其他动画项目','AIGC 导演 / AI 影像执行导演<br>原创动画开发与节目 MV 制作'],
+  ['2026.01 — 11','天工艺彩及合作项目','AIGC 导演 / AI 影像执行导演'],
   ['2025.06 — 11','异类光彩（北京）传媒有限公司','视觉设计师'],
   ['2023 / 2024','中影年年（北京）文化传媒有限公司','动画分镜实习 · 两期'],
   ['2021 — 2025','黄淮学院','动画专业 · 本科']
