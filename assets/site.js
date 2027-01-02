@@ -12,7 +12,7 @@ const role = tech?'AI 影视技术导演':'AI 影视导演';
 const other = tech?'导演作品版':'技术导演版';
 const home = siteBase+(location.protocol==='file:'?'index.html':'');
 const sibling = home+(tech?'':'?view=technical');
-const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf';
+const resume = (rootEntry ? (tech?'./technical/':'./director/') : './')+'zheng-shangruo.pdf'+(location.protocol==='file:'?'':'?v=261228');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const vectors = {
   pause:'<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke-width="1"/>',
@@ -538,7 +538,7 @@ function dongbeiFilm(){
         <button ${launch} aria-label="播放东北星战个人提案版，1 分 11 秒">${icon('play',17)}播放预告<time>01:11</time></button>
       </div>
     </div>
-    <div class="dbCredit"><b>灌木互娱 &nbsp; / &nbsp; 2026.09</b><span>剧情与分镜设计、场面调度、表演设计</span></div>
+    <div class="dbCredit"><b>2026.09</b><span>剧情与分镜设计、场面调度、表演设计</span></div>
     <div class="dbCues" aria-label="东北星战分段播放">${chapters.map(([at,tc,name,img,note])=>`<button ${launch} data-clip-start="${at}">
       <span class="dbFrame"><img src="${src('dongbei-'+img+'.jpg')}" alt="" loading="lazy">${icon('play',16)}</span>
       <span class="dbMoment"><time>${tc}</time><b>${name}</b></span><span class="dbNote">${note}</span>
